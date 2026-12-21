@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#147d58">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Misi Pilah Sampah</title>
+<style>
+:root{--green:#147d58;--dark:#123d31;--cream:#fff9e9;--orange:#f3a33b;--blue:#4b9bd6}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--dark);background:linear-gradient(150deg,#d8f3df,#f7f4d8);display:flex;justify-content:center;padding:18px}
+.app{width:min(900px,100%)}header{text-align:center;padding:10px 8px 18px}h1{font-size:clamp(2rem,6vw,3.2rem);margin:0;color:var(--green)}header p{margin:6px 0;color:#42665a}.panel{background:#ffffffd9;border:2px solid #fff;border-radius:22px;padding:18px;box-shadow:0 12px 30px #245b3b18}.stats{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.stat{background:#edf8ee;border-radius:14px;padding:9px 14px;font-weight:750;flex:1;text-align:center;min-width:90px}.stat span{display:block;font-size:1.3rem;color:var(--green)}.progress{height:10px;background:#e2eadf;border-radius:99px;overflow:hidden;margin:0 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,#32a66f,#a5cf52);transition:width .25s}.game-area{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.item-card{grid-column:1/-1;background:linear-gradient(135deg,#fff5d9,#fff);border:2px dashed #e8c875;border-radius:20px;text-align:center;padding:20px 12px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center}.item-emoji{font-size:clamp(4rem,15vw,6.5rem);line-height:1.2}.item-name{font-size:1.35rem;font-weight:800;margin-top:8px}.hint{font-size:.9rem;color:#678071;margin-top:4px}.bin{border:0;border-radius:18px;padding:16px 10px;min-height:155px;color:white;cursor:pointer;transition:transform .15s,filter .15s;box-shadow:0 6px 0 #00000018}.bin:hover{transform:translateY(-3px);filter:brightness(1.04)}.bin:active{transform:translateY(2px);box-shadow:0 2px 0 #00000018}.bin .icon{font-size:2.8rem;display:block}.bin strong{display:block;font-size:1.2rem}.bin small{display:block;opacity:.95;margin-top:4px}.organic{background:linear-gradient(145deg,#259b62,#13744a)}.inorganic{background:linear-gradient(145deg,#419bd7,#286ca8)}.feedback{text-align:center;min-height:34px;font-weight:750;margin:14px 0 0}.feedback.good{color:#16824f}.feedback.bad{color:#c34b36}.controls{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}button.secondary{border:0;border-radius:12px;padding:11px 18px;background:#eaf1e8;color:#285340;font-weight:700;cursor:pointer}.overlay{position:fixed;inset:0;background:#0b3028a8;display:none;place-items:center;padding:18px}.overlay.show{display:grid}.modal{max-width:440px;width:100%;background:var(--cream);padding:28px;border-radius:24px;text-align:center;box-shadow:0 20px 60px #0004}.modal h2{font-size:2rem;margin:0 0 8px;color:var(--green)}.modal p{line-height:1.5}.primary{border:0;border-radius:13px;background:var(--green);color:#fff;padding:13px 24px;font-weight:800;font-size:1rem;cursor:pointer}.rules{font-size:.88rem;color:#557064;text-align:center;margin:15px 0 0}
+@media(max-width:480px){body{padding:10px}.panel{padding:13px}.bin{min-height:140px}.item-card{min-height:170px}}
+.item-img{width:120px;height:120px}.bin .icon{width:52px;height:52px;margin:0 auto 6px}
+.kar{position:fixed;bottom:8px;height:min(42vh,340px);pointer-events:none;display:none}.kar.l{left:2vw}.kar.r{right:2vw}
+@media(min-width:1280px){.kar{display:block}}
+.react{display:flex;align-items:flex-end;justify-content:center;gap:12px;min-height:96px;margin-top:10px}.react img{height:92px}.react .feedback{margin:0;align-self:center;text-align:left}
+.mascots{display:flex;justify-content:center;align-items:flex-end;gap:8px}.mascots img{height:110px;max-width:24%;object-fit:contain}
+#loading{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:#d8f3df;text-align:center;transition:opacity .4s}#loading.done{opacity:0;pointer-events:none}
+#loading h2{margin:0;font-size:clamp(1.8rem,7vw,3rem);color:var(--green);max-width:14ch}#loading .mascots img{height:min(28vh,180px);animation:hop .8s infinite alternate}#loading .mascots img:nth-child(even){animation-delay:.4s}
+#loading .progress{width:min(320px,80%);margin:0;background:#fff}#loadbar{transition:width 2s}
+@keyframes hop{to{transform:translateY(-10px)}}@media(prefers-reduced-motion:reduce){#loading .mascots img{animation:none}}
+body{min-height:100dvh;align-items:safe center}html:fullscreen{overflow:auto;background:#d8f3df}
+</style>
+</head>
+<body>
+<div id="loading" role="status"><div class="mascots"><img src="assets/karakter/siti.png" alt="Siti"><img src="assets/karakter/budi.png" alt="Budi"><img src="assets/karakter/alex.png" alt="Alex"><img src="assets/karakter/monster.png" alt="Monster"></div><h2>Sampah Kecil, Dampak Besar</h2><div class="progress"><div class="bar" id="loadbar"></div></div><p>Memuat permainan...</p></div>
+<img class="kar l" src="assets/karakter/siti.png" alt="Siti"><img class="kar r" src="assets/karakter/budi.png" alt="Budi">
+<main class="app">
+<header><h1>Misi Pilah Sampah</h1><p>Jadilah pahlawan lingkungan! Pilah sampah ke tempat yang benar.</p></header>
+<section class="panel">
+<div class="stats"><div class="stat">Skor<span id="score">0</span></div><div class="stat">Waktu<span id="time">60</span></div><div class="stat">Sisa sampah<span id="left">12</span></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="game-area">
+<div class="item-card" aria-live="polite"><img class="item-img" id="pic" src="assets/sampah/pisang.svg" alt=""><div class="item-name" id="itemName">Kulit pisang</div><div class="hint">Pilih tempat sampah yang tepat!</div></div>
+<button class="bin organic" id="organic"><img class="icon" src="assets/sampah/daun.svg" alt=""><strong>ORGANIK</strong><small>Sisa makanan & tumbuhan</small></button>
+<button class="bin inorganic" id="inorganic"><img class="icon" src="assets/sampah/botol.svg" alt=""><strong>ANORGANIK</strong><small>Plastik, kaca & logam</small></button>
+</div>
+<div class="react"><img id="face" src="assets/karakter/alex.png" alt=""><div class="feedback" id="feedback" aria-live="polite">Ayo mulai memilah!</div></div>
+<div class="controls"><button class="secondary" id="restart">Ulangi permainan</button></div>
+</section>
+<p class="rules">Benar +10 poin · Salah −5 poin · Selesaikan 12 sampah sebelum waktu habis.</p>
+</main>
+<div class="overlay show" id="overlay"><div class="modal"><div class="mascots"><img src="assets/karakter/siti.png" alt="Siti"><img src="assets/karakter/budi.png" alt="Budi"><img src="assets/karakter/alex.png" alt="Alex"></div><h2 id="modalTitle">Siap jadi pahlawan?</h2><p id="modalText">Pilah 12 benda ke tempat sampah organik atau anorganik. Kamu punya waktu 60 detik. Setiap pilihan yang benar menambah skor!</p><button class="primary" id="start">Mulai bermain</button></div></div>
+<script>
+const items=[
+ {name:'Kulit pisang',img:'pisang',type:'organic',why:'Kulit pisang mudah terurai secara alami.'},
+ {name:'Botol plastik',img:'botol',type:'inorganic',why:'Botol plastik termasuk sampah anorganik dan bisa didaur ulang.'},
+ {name:'Daun kering',img:'daun',type:'organic',why:'Daun kering dapat dijadikan kompos.'},
+ {name:'Kaleng minuman',img:'kaleng',type:'inorganic',why:'Kaleng logam termasuk sampah anorganik.'},
+ {name:'Sisa nasi',img:'nasi',type:'organic',why:'Sisa nasi berasal dari bahan alami dan dapat terurai.'},
+ {name:'Kardus bekas',img:'kardus',type:'inorganic',why:'Kardus bekas termasuk anorganik yang dapat didaur ulang.'},
+ {name:'Ampas kopi',img:'kopi',type:'organic',why:'Ampas kopi dapat dimanfaatkan sebagai kompos.'},
+ {name:'Gelas kaca',img:'kaca',type:'inorganic',why:'Kaca tidak mudah terurai dan dapat didaur ulang.'},
+ {name:'Kulit telur',img:'telur',type:'organic',why:'Kulit telur dapat diolah menjadi kompos.'},
+ {name:'Kantong plastik',img:'kantong',type:'inorganic',why:'Kantong plastik termasuk sampah anorganik.'},
+ {name:'Sisa sayuran',img:'sayur',type:'organic',why:'Sisa sayuran bisa membusuk dan dijadikan kompos.'},
+ {name:'Baterai bekas',img:'baterai',type:'inorganic',why:'Baterai termasuk limbah khusus/B3, bukan sampah organik. Kumpulkan terpisah di tempat pengelolaan khusus.'}
+];
+let deck=[],index=0,score=0,time=60,timer=null,playing=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function update(){ $('score').textContent=score;$('time').textContent=time;$('left').textContent=Math.max(0,deck.length-index);$('bar').style.width=(index/deck.length*100)+'%'; }
+function showItem(){if(index>=deck.length){endGame(true);return}const x=deck[index];$('pic').src=`assets/sampah/${x.img}.svg`;$('face').src='assets/karakter/alex.png';$('itemName').textContent=x.name;$('feedback').textContent='Pilih tempat sampah yang tepat!';$('feedback').className='feedback';update()}
+function answer(type){if(!playing)return;const x=deck[index];if(x.type===type){score+=10;$('feedback').textContent='Benar! '+x.why;$('feedback').className='feedback good';$('face').src=`assets/karakter/${index%2?'budi':'siti'}.png`}else{score=Math.max(0,score-5);$('feedback').textContent='Belum tepat. '+x.why;$('feedback').className='feedback bad';$('face').src='assets/karakter/monster.png'}index++;update();if(index>=deck.length){setTimeout(()=>endGame(true),650)}else{setTimeout(showItem,750)}}
+function startGame(){deck=shuffle(items);index=0;score=0;time=60;playing=true;clearInterval(timer);$('overlay').classList.remove('show');showItem();timer=setInterval(()=>{time--;update();if(time<=0)endGame(false)},1000)}
+function endGame(completed){playing=false;clearInterval(timer);$('modalTitle').textContent=completed?'Hebat! Misi selesai!':'Waktu habis!';$('modalText').textContent=`Skor akhir kamu ${score} poin. ${completed?'Kamu berhasil memilah semua sampah. Terus jaga lingkungan!':'Kamu sudah berusaha. Coba lagi untuk mendapatkan skor lebih tinggi!'}`;$('start').textContent='Main lagi';$('overlay').classList.add('show')}
+$('organic').addEventListener('click',()=>answer('organic'));$('inorganic').addEventListener('click',()=>answer('inorganic'));$('start').addEventListener('click',startGame);$('restart').addEventListener('click',()=>{clearInterval(timer);playing=false;$('modalTitle').textContent='Mulai dari awal?';$('modalText').textContent='Permainan akan dimulai kembali dengan 12 benda dan waktu 60 detik.';$('start').textContent='Mulai bermain';$('overlay').classList.add('show')});
+const loaded=new Promise(r=>addEventListener('load',r));
+requestAnimationFrame(()=>requestAnimationFrame(()=>$('loadbar').style.width='100%'));
+Promise.all([loaded,new Promise(r=>setTimeout(r,2200))]).then(()=>{$('loading').classList.add('done');setTimeout(()=>$('loading').remove(),450)});
+// Browser hanya mengizinkan layar penuh setelah ada ketukan/klik/tombol
+function goFull(){const d=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f)Promise.resolve(f.call(d)).catch(()=>{})}
+document.addEventListener('click',goFull);document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')goFull()});
+</script>
+</body>
+</html>
